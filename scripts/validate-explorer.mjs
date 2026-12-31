@@ -171,6 +171,12 @@ for (const k of [
 ])
   assert.equal(current[k], moved[k]);
 assert.notEqual(focusSelection(current, focus).focus, current.focus);
+// "See it alone" keeps the isolation on when a structure is focused.
+const alone = { ...initial("male"), isolate: true, selected: focus.elements };
+const centered = focusSelection(alone, focus);
+assert.equal(centered.isolate, true);
+assert.deepEqual(centered.selected, alone.selected);
+assert.deepEqual(centered.focus, alone.selected);
 // Same motion with different body proportions, offsets and available height.
 for (const [w, h] of [
   [406, 210],
